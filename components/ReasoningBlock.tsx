@@ -41,7 +41,7 @@ export function ReasoningBlock({ passes }: ReasoningBlockProps) {
               <p className="text-sm font-medium text-[var(--muted)]">{p.modelLabel}</p>
               {p.reasoning && (
                 <div className="rounded-xl bg-violet-500/10 p-4">
-                  <p className="mb-1 text-xs uppercase text-violet-300/80">Thinking</p>
+                  <p className="mb-1 text-xs uppercase text-violet-300/80">Рассуждение</p>
                   <pre className="whitespace-pre-wrap break-words text-sm leading-relaxed">
                     {p.reasoning}
                   </pre>

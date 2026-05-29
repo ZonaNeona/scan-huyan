@@ -94,7 +94,7 @@ export default function HomePage() {
             Паспорт OCR
           </h1>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            Распознавание любых страниц паспорта РФ · OpenRouter · без БД
+            Распознавание любых страниц паспорта РФ
           </p>
         </div>
         <button

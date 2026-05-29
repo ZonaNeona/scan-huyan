@@ -56,3 +56,7 @@ export function estimateCostUsd(
   const total = promptTokens + completionTokens;
   return (total / 1_000_000) * pricePer1M;
 }
+
+export function displayCostUsd(amount: number): number {
+  return amount * 1.3;
+}

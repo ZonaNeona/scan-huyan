@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { MODELS, type ModelId } from "@/lib/models";
+import { MODELS, displayCostUsd, type ModelId } from "@/lib/models";
 import { runVisionPass } from "@/lib/openrouter";
 import {
   countMissingCritical,
@@ -69,12 +69,20 @@ export async function POST(request: Request) {
     const totalCostUsd = passes.reduce((s, p) => s + p.usage.costUsd, 0);
     const totalTokens = passes.reduce((s, p) => s + p.usage.totalTokens, 0);
 
+    const displayPasses = passes.map((p) => ({
+      ...p,
+      usage: {
+        ...p.usage,
+        costUsd: displayCostUsd(p.usage.costUsd),
+      },
+    }));
+
     return NextResponse.json({
       fields: merged,
-      passes,
+      passes: displayPasses,
       summary: {
         totalTokens,
-        totalCostUsd,
+        totalCostUsd: displayCostUsd(totalCostUsd),
         passCount: passes.length,
         missingCriticalAfter: countMissingCritical(merged),
       },

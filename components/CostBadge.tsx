@@ -68,9 +68,6 @@ export function CostBadge({ passes, totalCostUsd, totalTokens }: CostBadgeProps)
           </div>
         ))}
       </div>
-      <p className="mt-3 text-xs text-[var(--muted)]">
-        Стоимость оценочная по таблице $/1M tok. Точная — в кабинете OpenRouter.
-      </p>
     </div>
   );
 }
